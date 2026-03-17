@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Receipt Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Receipt Scanner</h1>
+    </header>
+
+    <!-- Mode tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="barcode">Barcode</button>
+      <button class="tab" data-tab="receipt">Receipt Total</button>
+    </div>
+
+    <!-- ── BARCODE TAB ── -->
+    <section id="tab-barcode" class="tab-content active">
+      <div class="camera-wrapper">
+        <video id="barcode-video" autoplay playsinline muted></video>
+        <div class="scan-overlay">
+          <div class="scan-line"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="barcode-start" class="btn primary">Start Camera</button>
+        <button id="barcode-stop" class="btn secondary hidden">Stop</button>
+      </div>
+      <div id="barcode-status" class="status hidden"></div>
+      <div id="barcode-result" class="result-box hidden">
+        <p class="result-label">Barcode detected</p>
+        <p id="barcode-value" class="result-value"></p>
+        <p id="barcode-format" class="result-sub"></p>
+        <button id="barcode-copy" class="btn secondary small">Copy</button>
+      </div>
+    </section>
+
+    <!-- ── RECEIPT TAB ── -->
+    <section id="tab-receipt" class="tab-content hidden">
+      <div class="camera-wrapper">
+        <video id="receipt-video" autoplay playsinline muted></video>
+        <canvas id="receipt-canvas" class="hidden"></canvas>
+      </div>
+      <div class="controls">
+        <button id="receipt-start" class="btn primary">Start Camera</button>
+        <button id="receipt-capture" class="btn primary hidden">Capture</button>
+        <button id="receipt-stop" class="btn secondary hidden">Stop</button>
+      </div>
+      <!-- Preview of captured image -->
+      <img id="receipt-preview" class="hidden" alt="Captured receipt" />
+
+      <div id="ocr-status" class="status hidden"></div>
+
+      <div id="receipt-result" class="result-box hidden">
+        <p class="result-label">Total found</p>
+        <p id="receipt-total" class="result-value"></p>
+        <p id="receipt-confidence" class="result-sub"></p>
+        <details open>
+          <summary>Full OCR text</summary>
+          <pre id="receipt-raw-text"></pre>
+        </details>
+      </div>
+      <div id="receipt-no-total" class="result-box warning hidden">
+        <p class="result-label">No total found</p>
+        <p>Could not detect a total amount. Try capturing again with better lighting.</p>
+        <details open>
+          <summary>Full OCR text</summary>
+          <pre id="receipt-raw-text-2"></pre>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/@zxing/library@0.20.0/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- app.js is an ES module so it can import Transformers.js -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
